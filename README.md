@@ -3,7 +3,7 @@
 Her uygulama kendi klasöründe durur. Derleme adımı yoktur, dosyalar olduğu gibi yayımlanır.
 
 - `sohbet/`: Sohbet replikleri. Üç bölümü var: Konular, Kişiler ve durak işaretli metinlerin olduğu Okuma metinlerim.
-- `cuzdan/`: Cüzdanım. Markette ve restoranda tutara yeten parayı verip para üstü alma çalışması. Klasör tek başına çalışır, başka bir siteye olduğu gibi konabilir.
+- `cuzdan/`: Cüzdanım. Markette ve restoranda tutara yeten parayı verip para üstü alma çalışması. Klasör tek başına çalışır, başka bir siteye olduğu gibi konabilir. Banknot görselleri (`cuzdan/para/`) TCMB sitesindendir; TCMB kuralı gereği 72 dpi ve “ÖRNEKTİR GEÇMEZ” ibareli kalmalıdır.
 - `index.html`: Ana adres, uygulama listesi. Yeni uygulama eklenince buraya bir satır eklenir.
 
 Replik düzenlemeleri ve sohbet kaydı yalnızca kullanılan tarayıcıda durur, hiçbir yere gönderilmez. Bütün uygulamalar aynı tarayıcı deposunu paylaştığı için her biri kendi kayıt adını kullanmalıdır.
