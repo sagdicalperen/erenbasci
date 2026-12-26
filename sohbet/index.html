@@ -41,9 +41,16 @@ button[aria-pressed=true],.go{background:var(--act);color:var(--on)}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 #topics{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){#topics{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;margin-inline:-16px;padding:4px 16px 8px}}
-#moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}
+#moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:14px}
+#mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:18px;padding:4px;margin-bottom:16px}
+#people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#people button{background:var(--card);border-radius:24px 24px 24px 6px;padding:18px;min-height:104px;text-align:left;font-size:20px;font-weight:800;line-height:1.2}
+#people small{display:block;font-size:15px;font-weight:400;margin-top:4px}
 </style>
-<header><h1>Ne hakkında konuşalım?</h1><button id="fresh">Yeni sohbet</button></header>
+<div id="mode" role="group" aria-label="Bölüm"><button data-w="" id="w0">Konular</button><button data-w="?" id="w1">Kişiler</button></div>
+<header><h1 id="ttl">Ne hakkında konuşalım?</h1><button id="fresh">Yeni sohbet</button></header>
+<div id="people" role="group" aria-label="Kişi"></div>
+<div id="talk">
 <div id="topics" role="group" aria-label="Konu"></div>
 <style>
 #bub{position:relative;background:var(--card);border-radius:30px;padding:26px 24px 22px;margin:20px 0 34px;min-height:290px;display:flex;flex-direction:column}
@@ -58,13 +65,14 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 <button id="idea" class="go" style="width:100%;min-height:54px;font-size:18px">Aklıma konu gelmiyor</button>
 <div id="moves" role="group" aria-label="Söz türü"></div>
 <button id="self" style="width:100%;margin-top:8px;border:2px dashed;background:none">Kendi cümlemi söyledim</button>
+</div>
 <style>
 section.b{margin-top:34px}#log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #log li{background:var(--soft);border-radius:16px 16px 16px 4px;padding:10px 14px;justify-self:start;max-width:92%}#log small{display:block;font-size:14px;opacity:.8}
 #log .own{background:var(--act);color:var(--on)}#sum{margin:0 0 12px}
 details{margin-top:34px;border-top:2px solid var(--ink);padding-top:6px}summary{min-height:44px;padding:9px 0;font-weight:800;font-size:18px;cursor:pointer}
-label{display:block;font-weight:600;margin:16px 0 6px}textarea,input{width:100%;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 12px}textarea{min-height:210px}
-.add{display:flex;gap:8px}.add button{flex:none}
+label{display:block;font-weight:600;margin:16px 0 6px}textarea,input,select{width:100%;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 12px}textarea{min-height:210px}
+.add{display:flex;gap:8px}.add button{flex:none}select{min-height:46px}
 </style>
 <section class="b"><h2>Sohbetimiz</h2><p id="sum"></p><ol id="log"></ol>
 <div class="row" id="logacts" style="margin-top:12px"><button id="undo">Son sözü geri al</button><button id="copy">Özeti kopyala</button></div></section>
@@ -72,17 +80,20 @@ label{display:block;font-weight:600;margin:16px 0 6px}textarea,input{width:100%;
 <label id="ll">İpucu miktarı</label><div class="row" id="levels" role="group" aria-labelledby="ll"></div>
 <p>Tam cümleyle başlayın. Rahat söyledikçe sadece başını, sonra sadece ipucunu gösterin.</p>
 <label id="pl">Durak işaretleri ( / ve // )</label><div class="row" role="group" aria-labelledby="pl"><button data-p="1" id="p1">Göster</button><button data-p="0" id="p0">Gizle</button></div>
-<label for="edit" id="el"></label><textarea id="edit"></textarea>
+<div id="topset"><label for="edit" id="el"></label><textarea id="edit"></textarea>
 <p>Her satır bir replik. Üç nokta (…) kendisinin dolduracağı boşluktur. Dik çizgi (|) “Sadece başı” seçiliyken cümlenin nerede kesileceğini gösterir. Durak işaretleri kendiliğinden gelir. Bir satıra / ya da // yazarsanız o satırda yalnızca sizin işaretleriniz görünür; işaretin iki yanında boşluk bırakın.</p>
 <button id="reset">Bu listeyi ilk haline getir</button>
 <label for="nt">Yeni konu ekle</label><div class="add"><input id="nt" placeholder="Örneğin: Futbol" maxlength="24"><button id="addt" class="go">Ekle</button></div>
-<button id="delt" style="margin-top:12px">Bu konuyu sil</button>
+<button id="delt" style="margin-top:12px">Bu konuyu sil</button></div>
+<label for="np">Yeni kişi ekle</label><div class="add"><input id="np" placeholder="Örneğin: Ayşe Teyze" maxlength="24"><button id="addp" class="go">Ekle</button></div>
+<label for="ns">Yeni kişiye nasıl hitap edilsin?</label><select id="ns"><option value="">Sen</option><option value="1">Siz</option></select>
+<button id="delp" style="margin-top:12px">Bu kişiyi sil</button>
 <p>Replikler ve sohbet kaydı yalnızca bu cihazdaki tarayıcıda durur.</p></details>
 </main>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const M={selam:['Selam ver','Selam ver'],anlat:['Anlat','Kendinden bir şey anlat'],bilgi:['Bilgi ver','Bildiğin bir şeyi söyle'],sor:['Soru sor','Bir soru sor'],yorum:['Yorum yap','Söylediğine bir yorum yap'],duygu:['Duygu sor','Nasıl hissettiğini sor'],gecis:['Konuya geç','Yeni konuya geç'],veda:['Vedalaş','Vedalaş']};
+const M={selam:['Selam ver','Selam ver'],anlat:['Anlat','Kendinden bir şey anlat'],bilgi:['Bilgi ver','Bildiğin bir şeyi söyle'],basla:['Başlat','Konuyu aç'],surdur:['Sürdür','Sohbeti sürdür'],sor:['Soru sor','Bir soru sor'],yorum:['Yorum yap','Söylediğine bir yorum yap'],duygu:['Duygu sor','Nasıl hissettiğini sor'],gecis:['Konuya geç','Yeni konuya geç'],veda:['Vedalaş','Vedalaş']};
 const common={yorum:['Aa, | gerçekten mi?','Çok iyi | olmuş.','Bunu | bilmiyordum.','Bana da | ilginç geldi.','Ben olsam | … yapardım.'],duygu:['O zaman | ne hissettin?','Buna | sevindin mi?','Seni en çok | ne mutlu etti?','Hiç | canın sıkıldı mı?']};
 const T=[
 {id:'selam',n:'Selamlaşma',m:{selam:['Merhaba, | bugün nasılsın?','Selam, | seni gördüğüme sevindim.','Merhaba, | hoş geldin.','Selam, | ne var ne yok?','Merhaba, | görüşmeyeli nasılsın?'],sor:['Günün | nasıl geçti?','Bugün | neler yaptın?','Neler | yapıyorsun?','Buraya | nasıl geldin?','Bugün işin | çok muydu?'],anlat:['Ben bugün | … hissediyorum.','Bugün buraya | … ile geldim.','Buraya gelmeden önce | … yaptım.','Bugün en güzel şey | … oldu.'],yorum:['Sevindim, | iyi olmana.','Bugün | enerjik görünüyorsun.','Yorulmuşsun, | biraz dinlen istersen.','Benim günüm de | öyle geçti.'],duygu:['Bugün | keyfin nasıl?','Bugün seni | ne mutlu etti?','Yorgun musun, | dinlenmiş misin?','Bugün canını sıkan | bir şey oldu mu?']}},
@@ -118,11 +129,141 @@ duygu:['Yüksek bir yere çıkınca | korkar mısın?','Başka bir dil duyunca |
 {id:'aile',n:'Aile ve arkadaş',m:{anlat:['Ailemle en çok | … yapmayı severim.','Arkadaşım … ile | … yaptık.','Evde bana en çok | … yardım eder.','Geçen gün evde | … oldu.'],sor:['Kardeşin | var mı?','Arkadaşlarınla | ne yaparsınız?','En yakın arkadaşınla | nasıl tanıştın?','Akşamları evde | ne yaparsınız?'],yorum:['Ne güzel, | iyi anlaşıyorsunuz.','Bizde de | öyle oluyor.','Arkadaşın | komik biriymiş.','Ona | yardım etmen iyi olmuş.'],duygu:['Onu | özlüyor musun?','Arkadaşınla küsünce | ne hissedersin?','Sana sürpriz yapsalar | sevinir misin?','Kalabalıkta | rahat eder misin?']}},
 {id:'veda',n:'Vedalaşma',m:{veda:['Görüşürüz, | kendine iyi bak.','Hoşça kal, | haftaya görüşelim.','Benim gitmem lazım, | sonra konuşuruz.','İyi günler, | seninle konuşmak güzeldi.'],sor:['Bir daha | ne zaman görüşeceğiz?','Buradan sonra | ne yapacaksın?','Haftaya | ne konuşalım?'],anlat:['Ben şimdi | …’e gidiyorum.','Bugün en çok | … hakkında konuşmayı sevdim.','Akşam | … yapacağım.'],yorum:['Bugün | güzel sohbet ettik.','Anlattığın şey | aklımda kalacak.','Zaman | çabuk geçti.']}}
 ];
+// Kişiler: her kişinin kendi konuları; konu başına başlatma, sürdürme ve soru cümleleri. siz:1 ise "siz" diye konuşulur.
+const K=(id,n,basla,surdur,sor)=>({id,n,m:{basla,surdur,sor}});
+const P=[
+{id:'atilla',n:'Atilla Hoca',r:'Öğretmenim',siz:1,t:[
+K('balik','Balıkçılık',
+['Hocam, | size balık tutmayı sormak istiyorum.','Hocam, | ben hiç balık tutmadım.','Aklıma balıkçılık geldi, | konuşalım mı?','Ben en son | … ile balık tuttum.'],
+['Bunu bilmiyordum, | biraz daha anlatır mısınız?','Beklemek | zor olmalı.','Ben olsam | … tutmak isterdim.','Bir gün | sizinle gelmek isterim.'],
+['En son | ne zaman balık tuttunuz?','Tuttuğunuz en büyük balık | hangisiydi?','Balık tutarken | yanınıza ne alırsınız?','Denizde mi tutarsınız, | gölde mi?','Balık gelmeyince | sıkılır mısınız?']),
+K('kamp','Kamp',
+['Hocam, | kampa gitmeyi merak ediyorum.','Ben kampta | … yapmak isterim.','Hocam, | size kampla ilgili bir şey soracağım.','Ben daha önce | … ile kampa gittim.'],
+['Çadırda uyumak | güzel olur.','Ben olsam geceleri | biraz korkardım.','Ateş başında oturmayı | ben de isterim.','Ben kampa giderken | yanıma … alırdım.'],
+['En güzel kampınız | nerede oldu?','Kampta | ne yemek yaparsınız?','Çadır kurmak | zor mu?','Gece | üşüdünüz mü?','Kampa | kiminle gidersiniz?']),
+K('gs','Galatasaray',
+['Hocam, | Galatasaray’ın maçını konuşalım mı?','Hocam, | ben son maçı izledim.','Bence Galatasaray’ın en iyi oyuncusu | …','Galatasaray maçını | … ile izledim.'],
+['Bence de | öyle oldu.','Ben o golü | çok beğendim.','Ben öyle düşünmüyorum, | çünkü …','Umarım | bu yıl şampiyon oluruz.'],
+['Son maçı | izlediniz mi?','Sizce en iyi oyuncu | kim?','Hiç stada | gittiniz mi?','Unutamadığınız maç | hangisi?','Sizce sıradaki maç | nasıl biter?']),
+K('sinema','Sinema',
+['Hocam, | geçenlerde … filmini izledim.','Hocam, | sinema hakkında konuşalım mı?','Ben en çok | … filmlerini severim.','Yakında sinemada | … izlemek istiyorum.'],
+['O filmi merak ettim, | ben de izleyeceğim.','Ben o filmi | izlemedim.','Benim en sevdiğim sahne | …','Sinemada mısır yemek | bence çok güzel.'],
+['En son | hangi filmi izlediniz?','Film | ne anlatıyordu?','Komik film mi seversiniz, | macera mı?','Bana hangi filmi | önerirsiniz?','Filmin sonunu | beğendiniz mi?']),
+K('pc','Bilgisayar oyunları',
+['Hocam, | bu aralar … oynuyorum.','Hocam, | size bir oyun anlatmak istiyorum.','Bilgisayarda en sevdiğim oyun | …','Dün oyunda | … oldu.'],
+['Bu oyunda amaç | …','Ben de ilk başta | zorlandım.','İsterseniz size | nasıl oynandığını gösteririm.','O oyunu | hiç duymadım.'],
+['Siz bilgisayar oyunu | oynar mısınız?','Gençken | hangi oyunları oynardınız?','Tek başınıza mı oynarsınız, | başkalarıyla mı?','Kaybedince | kızar mısınız?'])]},
+{id:'arif',n:'Arif',r:'Arkadaşım',t:[
+K('fb','Fenerbahçe',
+['Arif, | Fenerbahçe’nin maçını izledin mi?','Arif, | sen Fenerbahçe’yi seviyorsun, değil mi?','Ben Galatasaraylıyım | ama senin takımını merak ediyorum.','Fenerbahçe’de bildiğim oyuncu | …'],
+['Farklı takım tutsak da | birlikte maç izleyebiliriz.','Takımın | iyi oynamış.','Üzülme, | sonraki maçı kazanabilirsiniz.','Bizim takım da | bu hafta … oynadı.'],
+['Fenerbahçe’de en sevdiğin oyuncu | kim?','Son maç | nasıl bitti?','Maçları | kiminle izliyorsun?','Hiç stada | gittin mi?','Derbiyi | birlikte izleyelim mi?']),
+K('pubg','PUBG Mobile',
+['Arif, | hâlâ PUBG oynuyor musun?','Dün PUBG’de | … oldu.','Arif, | akşam birlikte PUBG oynayalım mı?','PUBG’de en sevdiğim harita | …'],
+['Ben de orada | hep zorlanıyorum.','Güzel oynamışsın, | tebrikler.','Bana taktik verirsen | sevinirim.','Ben genelde | … ile oynuyorum.'],
+['En çok | hangi haritayı seviyorsun?','Kaçıncı | seviyedesin?','Hiç | birinci oldun mu?','Kimlerle | takım kuruyorsun?','Günde | ne kadar oynuyorsun?']),
+K('avm','Alışveriş merkezleri',
+['Arif, | hafta sonu alışveriş merkezine gidelim mi?','Geçen gün alışveriş merkezinde | … yaptım.','En sevdiğim alışveriş merkezi | …','Ben alışveriş merkezinde en çok | … severim.'],
+['Orası | çok kalabalık oluyor.','Ben de | o mağazayı severim.','Birlikte gidersek | daha eğlenceli olur.','Gezdikten sonra | yemek de yeriz.'],
+['En çok hangi alışveriş merkezine | gidiyorsun?','Orada | neler yapıyorsun?','Oradan en son | ne aldın?','Oraya | kiminle gidiyorsun?','Hangi gün | gidelim?']),
+K('ps','PlayStation',
+['Arif, | bu aralar PlayStation’da ne oynuyorsun?','PlayStation’da en sevdiğim oyun | …','Arif, | bir gün birlikte PlayStation oynayalım mı?','Dün PlayStation’da | … oynadım.'],
+['O oyunu | ben de denemek isterim.','İki kişi oynamak | daha eğlenceli.','Bu sefer | ben kazanırım.','Ben o bölümü | zor geçtim.'],
+['En iyi olduğun oyun | hangisi?','Futbol oyununda | hangi takımı seçiyorsun?','O oyun | zor mu?','Kaybedince | ne yapıyorsun?','Bana | öğretir misin?']),
+K('ff','Fast-food',
+['Arif, | canım hamburger çekti.','Benim en sevdiğim fast-food | …','Arif, | birlikte hamburger yiyelim mi?','Geçen gün | … yedim.'],
+['Ben yanında | patates de isterim.','Benim de | canım çekti.','Ben onu | hiç denemedim.','Her gün yemesek de | arada güzel oluyor.'],
+['Hamburger mi seversin, | pizza mı?','En çok nerede | yemek yiyorsun?','Yanında | ne içersin?','Acı sos | sever misin?','En son | ne yedin?'])]},
+{id:'eyup',n:'Eyüp',r:'Sınıf arkadaşım',t:[
+K('hiphop','Hip-hop müzik',
+['Eyüp, | bu aralar hangi şarkıyı dinliyorsun?','Eyüp, | sana bir şarkı dinleteyim mi?','Benim en sevdiğim şarkı | …','Dün yeni bir şarkı duydum, | adı …'],
+['Bu şarkının ritmi | çok güzel.','Sözleri | hoşuma gitti.','Bu şarkı | bana göre değil.','Bana o şarkıyı | gönderir misin?'],
+['En sevdiğin şarkıcı | kim?','Türkçe mi dinlersin, | yabancı mı?','Müziği | ne zaman dinlersin?','Hiç konsere | gittin mi?','Sen de | rap yapabiliyor musun?']),
+K('fb','Fenerbahçe',
+['Eyüp, | Fenerbahçe bu hafta ne yaptı?','Eyüp, | derbi hakkında konuşalım mı?','Ben Galatasaray’ı tutuyorum, | sen Fenerbahçe’yi.','Fenerbahçe’nin maçını | … ile izledim.'],
+['Bence hakem | doğru karar verdi.','Maç | çok heyecanlıydı.','Takımın kazanınca | mutlu olman güzel.','Şaka yapıyorum, | kızma.'],
+['Neden | Fenerbahçe’yi tutuyorsun?','En sevdiğin oyuncu | kim?','Son maçta golü | kim attı?','Forman | var mı?','Sence bu yıl | kim şampiyon olur?']),
+K('futbol','Futbol',
+['Eyüp, | teneffüste futbol oynayalım mı?','Dün | … maçını izledim.','Ben futbol oynarken | … oynarım.','Eyüp, | en sevdiğim futbolcu …'],
+['Güzel | pas verdin.','Bir dahaki sefere | biz kazanırız.','Ben biraz | yoruldum.','O gol | gerçekten çok güzeldi.'],
+['Sen hangi mevkide | oynuyorsun?','En sevdiğin futbolcu | kim?','Okul takımına | girmek ister misin?','Maçı | kaç kişi oynayacağız?','Kaleye | kim geçecek?']),
+K('yuruyus','Yürüyüş',
+['Eyüp, | okuldan sonra yürüyelim mi?','Ben en çok | … yürümeyi severim.','Dün | … ile yürüyüş yaptım.','Bugün hava | yürüyüş için çok güzel.'],
+['Yürürken sohbet etmek | güzel oluyor.','Biraz yavaşlayalım, | yoruldum.','Yürüyünce | kendimi iyi hissediyorum.','Şu tarafa | gidelim mi?'],
+['Yürüyüş yapmayı | sever misin?','En çok nerede | yürüyorsun?','Yürürken | müzik dinler misin?','Ne kadar | yürüyelim?','Yoruldun mu, | devam edelim mi?']),
+K('xbox','Xbox',
+['Eyüp, | Xbox’ta ne oynuyorsun?','Xbox’ta en sevdiğim oyun | …','Eyüp, | hafta sonu birlikte Xbox oynayalım mı?','Yeni bir oyun gördüm, | adı …'],
+['O oyunu | ben de merak ettim.','Bence bu oyun | biraz zor.','Sıra sende, | sen oyna.','Çok iyi oynadın, | tebrik ederim.'],
+['Xbox mı daha iyi, | PlayStation mı?','En çok | hangi oyunu oynuyorsun?','O oyunda | ne yapıyorsun?','Kiminle | oynuyorsun?','Bana | nasıl oynandığını gösterir misin?'])]},
+{id:'zeynep',n:'Zeynep',r:'Kız kardeşim',t:[
+K('futbol','Futbol',
+['Zeynep, | akşam maç var, izleyelim mi?','Zeynep, | sana bir maç anlatayım mı?','Zeynep, | dışarıda top oynayalım mı?','Bugün | … maçını izledim.'],
+['Sen de | iyi oynuyorsun.','İstersen kuralını | sana anlatayım.','Birlikte izlemek | daha güzel.','Bu gole | çok sevindim.'],
+['Sen hangi takımı | tutuyorsun?','En sevdiğin futbolcu | kim?','Okulda | futbol oynuyor musun?','Sence maçı | kim kazanır?','Kaleci | sen olur musun?']),
+K('arkadas','Arkadaş sohbetleri',
+['Zeynep, | bugün arkadaşlarınla ne yaptın?','Zeynep, | bugün arkadaşım … ile konuştum.','Bugün okulda | komik bir şey oldu.','Zeynep, | sana bir şey anlatmak istiyorum.'],
+['Arkadaşın | iyi birine benziyor.','Buna | ben de gülerdim.','Üzülmüşsündür, | istersen bana anlat.','Benim arkadaşım da | … yapmıştı.'],
+['En yakın arkadaşın | kim?','Arkadaşlarınla | ne konuşuyorsunuz?','Sonra | ne oldu?','Ona | ne dedin?','Buna | üzüldün mü?']),
+K('kiyafet','Kıyafet',
+['Zeynep, | bu kıyafet sana yakışmış.','Zeynep, | bugün ne giysem?','Ben en çok | … giymeyi severim.','Yeni bir | … almak istiyorum.'],
+['Bu renk | güzel olmuş.','Bence öbürü | daha rahat.','Ben de | ona benzer bir şey istiyorum.','Benim zevkim biraz farklı | ama bu da güzel.'],
+['Bunu | nereden aldın?','En sevdiğin renk | ne?','Sence bana | hangisi yakışır?','Yarın | ne giyeceksin?','Birlikte alışverişe | gidelim mi?']),
+K('sac','Saç',
+['Zeynep, | saçın bugün güzel olmuş.','Zeynep, | saçımı kestirmek istiyorum.','Ben saçımı | … seviyorum.','Zeynep, | saçını değiştirmişsin.'],
+['Böyle de | çok yakışmış.','Bence uzun saç | sana yakışıyor.','Berbere | … ile gideceğim.','Ben kısa saçı | daha rahat buluyorum.'],
+['Saçını | kim yaptı?','Saçını | uzatacak mısın?','Sence saçımı | nasıl kestireyim?','Saçını hazırlamak | uzun sürüyor mu?']),
+K('ayakkabi','Ayakkabı',
+['Zeynep, | ayakkabıların yeni mi?','Zeynep, | bana ayakkabı lazım.','En sevdiğim ayakkabım | …','Yeni bir | spor ayakkabı gördüm.'],
+['Rengi | çok güzelmiş.','Rahat olması | bence daha önemli.','Benimkiler | biraz eskidi.','Bence bu ayakkabı | her şeye uyar.'],
+['Rahat mı, | ayağını vuruyor mu?','Kaç numara | giyiyorsun?','Nereden | aldın?','Spor ayakkabı mı seversin, | bot mu?','Sence | hangi rengi alayım?'])]},
+{id:'kazim',n:'Kazım Hoca',r:'Okul öğretmenim',siz:1,t:[
+K('spor','Spor',
+['Hocam, | dün spor yaptım.','Hocam, | sporla ilgili bir şey sorabilir miyim?','En sevdiğim spor | …','Ben spor yapınca | … hissediyorum.'],
+['Ben de | daha çok spor yapmak istiyorum.','Spordan sonra | biraz yoruluyorum.','O sporu | hiç denemedim.','Haklısınız, | spor insana iyi geliyor.'],
+['Siz spor | yapıyor musunuz?','En sevdiğiniz spor | hangisi?','Gençken | hangi sporu yapardınız?','Haftada kaç gün | spor yapmalıyım?','Sizce bana | hangi spor uygun?']),
+K('ascilik','Aşçılık',
+['Hocam, | dün evde … yaptım.','Hocam, | ben yemek yapmayı seviyorum.','Ben mutfakta | … yapabiliyorum.','Hocam, | size bir tarif sormak istiyorum.'],
+['Bunu evde | ben de deneyeceğim.','İçine … koyunca | daha güzel oluyor.','Ben sebzeleri | dikkatli kesiyorum.','Benim yaptığım | biraz tuzlu olmuştu.'],
+['En iyi yaptığınız yemek | ne?','Bu yemeğin içine | ne koyuyorsunuz?','Yemek yapmayı | kimden öğrendiniz?','Bu yemek | kaç dakikada pişer?','Aşçı olmak | zor mu?']),
+K('cografya','Coğrafya',
+['Hocam, | en çok merak ettiğim ülke …','Hocam, | haritada bir yer sormak istiyorum.','Hocam, | dün … hakkında bir şey öğrendim.','Ben Londra ve Paris’i | haritada bulabilirim.'],
+['Türkiye’nin üç tarafı | denizlerle çevrili.','Türkiye’nin en yüksek dağı | Ağrı Dağı.','Bunu | yeni öğrendim.','Haritaya bakmak | hoşuma gidiyor.'],
+['Dünyanın en büyük ülkesi | hangisi?','O ülkenin başkenti | neresi?','Orada hava | nasıl olur?','Sizce Türkiye’nin en güzel yeri | neresi?','Orası buraya | çok uzak mı?']),
+K('seyahat','Seyahat',
+['Hocam, | size bir gezimi anlatmak istiyorum.','Hocam, | ben … şehrini gördüm.','En çok gitmek istediğim yer | …','Tatilde | … ile … gittik.'],
+['Orada en çok | … hoşuma gitti.','Yolculuk biraz uzun sürdü | ama değdi.','Orayı | ben de görmek isterim.','Orada | … yedim.'],
+['Siz en son | nereye gittiniz?','En sevdiğiniz şehir | hangisi?','Uçakla mı gidersiniz, | arabayla mı?','Bana nereyi | önerirsiniz?','Orada | ne yediniz?'])]},
+{id:'anneanne',n:'Anneanne',r:'Ailem',t:[
+K('yemek','Yemek',
+['Anneanne, | ellerine sağlık, çok güzel olmuş.','Anneanne, | senin en sevdiğim yemeğin …','Anneanne, | canım … çekti.','Anneanne, | bugün yemeği birlikte yapalım mı?'],
+['Biraz daha | alabilir miyim?','Sofrayı | ben kurayım.','Senin yemeğin | başka oluyor.','Ben | … doğrayabilirim.'],
+['Bugün | ne pişirdin?','Bu yemeği | nasıl yapıyorsun?','Yemek yapmayı | kimden öğrendin?','Sen en çok | hangi yemeği seversin?','Sana | yardım edeyim mi?']),
+K('eminonu','Eminönü',
+['Anneanne, | birlikte Eminönü’ne gidelim mi?','Anneanne, | Eminönü’nü konuşalım mı?','Ben Eminönü’nde en çok | … severim.','Eminönü’ne | … ile gittim.'],
+['Orada balık ekmek | yeriz.','Mısır Çarşısı | çok güzel kokuyor.','Vapura binmek | bence çok keyifli.','Kalabalıkta | yanından ayrılmam.'],
+['Eminönü’nden | ne alalım?','Oraya | nasıl gideriz?','Eskiden Eminönü | nasıldı?','Orada en çok nereyi | seversin?','Güvercinlere | yem atalım mı?']),
+K('dede','Dede',
+['Anneanne, | dedem bugün nasıl?','Anneanne, | dedem nerede?','Dedemle birlikte | … yapmak istiyorum.','Geçen gün dedemle | … yaptık.'],
+['Dedemle sohbet etmeyi | seviyorum.','Dedeme | selam söyle.','Dedem bana | … anlatmıştı.','Birazdan | dedemin yanına gideceğim.'],
+['Dedem bugün | ne yaptı?','Dedemle | nasıl tanıştınız?','Dedem gençken | nasıl biriydi?','Dedem en çok | hangi yemeği sever?','Dedemi de | çağıralım mı?'])]}
+];
+// Kişiye göre selamlaşma, vedalaşma ve sonradan eklenen konular; "sen" ya da "siz" ile.
+const frame=p=>{const z=p.siz,h=z?(/hoca/i.test(p.n)?'Hocam':p.n):p.n;return[
+{id:'selam',n:'Selamlaşma',m:{selam:[`Merhaba ${h}, | ${z?'nasılsınız':'nasılsın'}?`,`${h}, | ${z?'sizi':'seni'} gördüğüme sevindim.`,`${z?'İyi günler':'Selam'} ${h}, | ${z?'gününüz nasıl geçiyor':'ne var ne yok'}?`],surdur:[`Ben de iyiyim, | teşekkür ederim.`,'Bugün | biraz yorgunum.','Benim günüm | … geçti.'],sor:[`Bugün | neler ${z?'yaptınız':'yaptın'}?`,`Hafta ${z?'sonunuz':'sonun'} | nasıl geçti?`,`Bugün | ${z?'yoruldunuz':'yoruldun'} mu?`]}},
+{id:'veda',n:'Vedalaşma',m:{veda:[z?`İyi günler ${h}, | görüşmek üzere.`:`Görüşürüz ${h}, | kendine iyi bak.`,`${h}, | ${z?'sizinle':'seninle'} konuşmak güzeldi.`,`Benim gitmem lazım, | sonra yine konuşalım.`],sor:['Bir daha | ne zaman görüşeceğiz?',`Bundan sonra | ne ${z?'yapacaksınız':'yapacaksın'}?`]}}]};
+const ownTopic=(o,p)=>{const z=p.siz,h=z&&/hoca/i.test(p.n)?'Hocam':p.n;return K(o.id,o.n,
+[`${h}, | ${o.n} hakkında konuşalım mı?`,`${o.n} hakkında | en sevdiğim şey …`,`${h}, | ${z?'size':'sana'} bir şey anlatmak istiyorum.`],
+['Bunu bilmiyordum, | teşekkür ederim.','Bana da | ilginç geldi.','Bence | …, çünkü …','Ben de | … yapmıştım.'],
+[`${o.n} hakkında | ne ${z?'düşünüyorsunuz':'düşünüyorsun'}?`,`${z?'Siz':'Sen'} bunu | ${z?'sever misiniz':'sever misin'}?`,`Bana biraz | anlatır ${z?'mısınız':'mısın'}?`,'Sonra | ne oldu?'])};
 const L=['Cümlenin tamamı','Sadece başı','Sadece ipucu'],KEY='sohbet-replikleri-1';
-let S={t:'selam',m:'selam',i:0,lv:0,pm:true,log:[],edits:{},own:[]};
-const all=()=>{const a=T.slice();a.splice(-1,0,...S.own.map(o=>({id:o.id,n:o.n,own:1,m:{anlat:[`${o.n} hakkında | en sevdiğim şey …`,'Geçen gün | … oldu.','Bunu ilk | … ile yaptım.','Bence | …, çünkü …'],sor:[`${o.n} hakkında | ne düşünüyorsun?`,'Sen bunu | sever misin?','Bunu ilk | ne zaman yaptın?','Bana biraz | anlatır mısın?'],...common}})));return a};
-const top_=()=>all().find(x=>x.id===S.t)||T[0];
-const movesOf=t=>{const nm=t.p||t.own?t.n:t.n.toLocaleLowerCase('tr');return /^(selam|veda)$/.test(t.id)?t.m:{gecis:[`Bu arada, | ${nm} hakkında konuşalım mı?`,`Aklıma bir şey geldi, | ${nm} hakkında.`,`Konuyu değiştirelim mi? | ${t.n} hakkında konuşmak istiyorum.`,`Sana bir şey soracağım, | ${nm} hakkında.`],...t.m}};
+// p: '' Konular bölümü, '?' kişi seçme ekranı, diğerleri seçilen kişinin kimliği.
+let S={p:'',ppl:[],t:'selam',m:'selam',i:0,lv:0,pm:true,log:[],edits:{},own:[]};
+const folk=()=>P.concat(S.ppl.map(x=>({...x,own:1,t:[]}))),who=()=>folk().find(x=>x.id===S.p);
+const kind=id=>id.split('.').pop(),edge=id=>/^(selam|veda)$/.test(kind(id)),at=x=>who()?S.p+'.'+x:x;
+const all=()=>{const p=who();if(p){const [s,v]=frame(p);return[s,...p.t,...S.own.filter(o=>o.p===p.id).map(o=>({...ownTopic(o,p),own:1})),v].map(x=>({...x,who:p,id:x.own?x.id:p.id+'.'+x.id}))}
+ const a=T.slice();a.splice(-1,0,...S.own.filter(o=>!o.p).map(o=>({id:o.id,n:o.n,own:1,m:{anlat:[`${o.n} hakkında | en sevdiğim şey …`,'Geçen gün | … oldu.','Bunu ilk | … ile yaptım.','Bence | …, çünkü …'],sor:[`${o.n} hakkında | ne düşünüyorsun?`,'Sen bunu | sever misin?','Bunu ilk | ne zaman yaptın?','Bana biraz | anlatır mısın?'],...common}})));return a};
+const top_=()=>all().find(x=>x.id===S.t)||all()[0];
+const movesOf=t=>{const nm=t.p||t.own?t.n:t.n.toLocaleLowerCase('tr');return t.who||edge(t.id)?t.m:{gecis:[`Bu arada, | ${nm} hakkında konuşalım mı?`,`Aklıma bir şey geldi, | ${nm} hakkında.`,`Konuyu değiştirelim mi? | ${t.n} hakkında konuşmak istiyorum.`,`Sana bir şey soracağım, | ${nm} hakkında.`],...t.m}};
 const k=()=>S.t+'/'+S.m,clean=s=>s.replace(/(^|\s)\/{1,2}(?=\s|$)/g,' ').replace(/\|/g,' ').replace(/\s+/g,' ').trim();
 const hasMark=s=>/(^|\s)\/{1,2}(?=\s|$)/.test(s),wc=s=>s.trim().split(/\s+/).length;
 // Durak işaretleri: virgül ve uzun söz öbeği arası /, cümle sonu //. Satırda elle konmuş işaret varsa ona dokunulmaz.
@@ -135,15 +276,21 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const pick=()=>{const a=lines(),said=new Set(S.log.map(x=>x.x));const j=a.findIndex(x=>!said.has(clean(x)));S.i=j<0?0:j};
 const more=()=>{const a=lines(),said=new Set(S.log.map(x=>x.x));for(let n=1;n<=a.length;n++){const j=(S.i+n)%a.length;if(!said.has(clean(a[j]))){S.i=j;return}}S.i=(S.i+1)%a.length};
 const go=(t,m)=>{S.t=t;const mv=movesOf(top_());S.m=mv[m]?m:Object.keys(mv)[0];pick();draw(1)};
+const label=t=>(t.who?t.who.n+', ':'')+t.n;
 const btn=(d,x,c='')=>`<button data-${d} class="${c}">${esc(x)}</button>`;
-function sum(){const l=S.log,q=l.filter(x=>x.m==='sor'||x.m==='duygu').length,o=l.filter(x=>x.own).length,t=new Set(l.map(x=>x.t)).size;return l.length?`${l.length} söz, ${t} konu, ${q} soru, ${o} kendi cümlesi.`:'Henüz bir şey söylenmedi. Balondaki sözle başla.'}
+function sum(){const l=S.log,q=l.filter(x=>x.m==='sor'||x.m==='duygu').length,o=l.filter(x=>x.own).length,t=new Set(l.map(x=>x.t)).size;return l.length?`${l.length} söz, ${t} konu, ${q} soru, ${o} kendi cümlesi.`:'Henüz bir şey söylenmedi. '+(S.p==='?'?'Önce bir kişi seç.':'Balondaki sözle başla.')+''}
 function draw(ed){
+ const pr=who(),ask=S.p==='?';if(!ask&&S.p&&!pr)S.p='';
+ $('w0').setAttribute('aria-pressed',!S.p);$('w1').setAttribute('aria-pressed',!!S.p);
+ $('ttl').textContent=ask?'Kiminle konuşuyorsun?':pr?pr.n+' ile konuşuyorum':'Ne hakkında konuşalım?';
+ $('people').hidden=!ask;$('talk').hidden=$('topset').hidden=ask;$('delp').hidden=!(pr&&pr.own);
+ $('people').innerHTML=folk().map(x=>`<button data-who="${esc(x.id)}">${esc(x.n)}${x.r?`<small>${esc(x.r)}</small>`:''}</button>`).join('');
  const t=top_(),mv=movesOf(t);if(!mv[S.m])S.m=Object.keys(mv)[0];
  const a=lines();if(S.i>=a.length)S.i=0;
  const sx=$('topics').scrollLeft;$('topics').innerHTML=all().map(x=>`<button data-t="${esc(x.id)}" aria-pressed="${x.id===S.t}">${esc(x.n)}</button>`).join('');
  $('topics').scrollLeft=sx;
  $('moves').innerHTML=Object.keys(mv).map(x=>`<button data-m="${x}" aria-pressed="${x===S.m}">${M[x][0]}</button>`).join('');
- {$('kind').textContent=t.n+': '+M[S.m][0].toLocaleLowerCase('tr');
+ {$('kind').textContent=label(t)+': '+M[S.m][0].toLocaleLowerCase('tr');
   const r=mark(a[S.i]),cut=r.split('|')[0].trim();
   const s=S.lv===2?M[S.m][1]:S.lv===1&&r.includes('|')?cut+' …':r.replace(/\s*\|\s*/g,' ');
   $('line').innerHTML='<p>'+esc(s).replace(/ (\/{1,2})(?= |$)/g,'&nbsp;<b aria-hidden="true">$1</b>').replace(/…/g,'<i role="img" aria-label="boşluk"></i>')+'</p>';$('key').hidden=!S.pm||S.lv===2;
@@ -153,16 +300,18 @@ function draw(ed){
  $('log').innerHTML=S.log.slice().reverse().map(x=>`<li class="${x.own?'own':''}">${esc(x.x||'Kendi cümlesi')}<small>${esc(x.n||n(x.t))}${x.own?'':', '+M[x.m][0].toLocaleLowerCase('tr')}</small></li>`).join('');
  $('levels').innerHTML=L.map((x,i)=>`<button data-l="${i}" aria-pressed="${i===S.lv}">${x}</button>`).join('');
  $('p1').setAttribute('aria-pressed',S.pm);$('p0').setAttribute('aria-pressed',!S.pm);
- $('delt').hidden=!t.own;$('el').textContent=`Replikler: ${t.n}, ${M[S.m][0].toLocaleLowerCase('tr')}`;
+ $('delt').hidden=!t.own;$('el').textContent=`Replikler: ${label(t)}, ${M[S.m][0].toLocaleLowerCase('tr')}`;
  if(ed)$('edit').value=(S.edits[k()]||a).join('\n');
  save()}
-const say=own=>{const free=own||S.lv===2;S.log.push({t:S.t,n:top_().n,m:own?'':S.m,own:free,x:free?'':clean(lines()[S.i])});if(free&&!own)S.log.at(-1).m=S.m;if(!own)next();draw(1)};
+const say=own=>{const free=own||S.lv===2;S.log.push({t:S.t,n:label(top_()),m:own?'':S.m,own:free,x:free?'':clean(lines()[S.i])});if(free&&!own)S.log.at(-1).m=S.m;if(!own)next();draw(1)};
 // Söylenen sözden sonra aynı konuda sıradaki farklı söz türüne geçer.
-const next=()=>{const o=['selam','veda','gecis','anlat','sor','bilgi','duygu'].filter(x=>movesOf(top_())[x]),c=o.filter(x=>!['selam','veda','gecis'].includes(x));S.m=S.m==='gecis'&&/soracağım/.test(S.log.at(-1).x)?'sor':c[(c.indexOf(S.m)+1)%c.length];pick()};
+const next=()=>{const o=['selam','veda','gecis','basla','anlat','sor','surdur','bilgi','duygu'].filter(x=>movesOf(top_())[x]),c=o.filter(x=>!['selam','veda','gecis','basla'].includes(x));if(!c.length)return pick();S.m=S.m==='gecis'&&/soracağım/.test(S.log.at(-1).x)?'sor':c[(c.indexOf(S.m)+1)%c.length];pick()};
 // Bu sohbette konuşulmamış bir konu önerir; hepsi bittiyse vedalaşmaya geçer.
-const idea=()=>{const u=new Set(S.log.map(x=>x.t)),a=all().filter(x=>!/^(selam|veda)$/.test(x.id)&&x.id!==S.t&&!u.has(x.id));if(!a.length)return go('veda','veda');go(a[Math.floor(Math.random()*a.length)].id,'gecis');const g=lines();S.i=Math.floor(Math.random()*g.length);draw();document.querySelector('#topics [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'})};
+const idea=()=>{const u=new Set(S.log.map(x=>x.t)),a=all().filter(x=>!edge(x.id)&&x.id!==S.t&&!u.has(x.id));if(!a.length)return go(at('veda'),'veda');go(a[Math.floor(Math.random()*a.length)].id,'gecis');const g=lines();S.i=Math.floor(Math.random()*g.length);draw();document.querySelector('#topics [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'})};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.t)go(d.t,/^(selam|veda)$/.test(d.t)?d.t:S.log.length?'gecis':'anlat');
+ if('w'in d){S.p=d.w;d.w?draw(1):go('selam','selam')}
+ else if(d.who){S.p=d.who;go(at('selam'),'selam');scrollTo(0,0)}
+ else if(d.t)go(d.t,edge(d.t)?kind(d.t):S.log.length?'gecis':'anlat');
  else if(d.m){S.m=d.m;pick();draw(1)}
  else if(d.p){S.pm=d.p==='1';draw()}
  else if(d.l){S.lv=+d.l;draw()}
@@ -171,13 +320,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('self').onclick=()=>{say(true);$('self').textContent='Eklendi';setTimeout(()=>$('self').textContent='Kendi cümlemi söyledim',1200)};
 $('idea').onclick=idea;
 $('undo').onclick=()=>{S.log.pop();draw()};
-let arm=0;$('fresh').onclick=e=>{const b=e.currentTarget;if(S.log.length&&!arm){arm=1;b.textContent='Kayıt silinsin mi?';setTimeout(()=>{arm=0;b.textContent='Yeni sohbet'},3500);return}arm=0;b.textContent='Yeni sohbet';S.log=[];go('selam','selam')};
+let arm=0;$('fresh').onclick=e=>{const b=e.currentTarget;if(S.log.length&&!arm){arm=1;b.textContent='Kayıt silinsin mi?';setTimeout(()=>{arm=0;b.textContent='Yeni sohbet'},3500);return}arm=0;b.textContent='Yeni sohbet';S.log=[];go(at('selam'),'selam')};
 $('copy').onclick=async e=>{const b=e.currentTarget,s=new Date().toLocaleDateString('tr-TR')+' sohbet özeti\n'+sum()+'\n'+S.log.map(x=>`- ${x.n}: ${x.x||'kendi cümlesi'}${x.m?' ('+M[x.m][0].toLocaleLowerCase('tr')+')':''}`).join('\n');try{await navigator.clipboard.writeText(s);b.textContent='Kopyalandı'}catch(_){b.textContent='Kopyalanamadı'}setTimeout(()=>b.textContent='Özeti kopyala',2000)};
 $('edit').oninput=e=>{S.edits[k()]=e.target.value.split('\n');draw()};
 $('reset').onclick=()=>{delete S.edits[k()];S.i=0;draw(1)};
-$('addt').onclick=()=>{const n=$('nt').value.trim();if(!n)return;const id='o'+Date.now();S.own.push({id,n});$('nt').value='';go(id,'anlat')};
+$('addt').onclick=()=>{const n=$('nt').value.trim();if(!n)return;const id='o'+Date.now();S.own.push({id,n,p:S.p});$('nt').value='';go(id,'anlat')};
 $('nt').onkeydown=e=>{if(e.key==='Enter')$('addt').click()};
-$('delt').onclick=()=>{const id=S.t;S.own=S.own.filter(x=>x.id!==id);for(const q in S.edits)if(q.startsWith(id+'/'))delete S.edits[q];go('selam','selam')};
+$('delt').onclick=()=>{const id=S.t;S.own=S.own.filter(x=>x.id!==id);for(const q in S.edits)if(q.startsWith(id+'/'))delete S.edits[q];go(at('selam'),'selam')};
+$('addp').onclick=()=>{const n=$('np').value.trim();if(!n)return;const id='k'+Date.now();S.ppl.push({id,n,siz:$('ns').value?1:0});$('np').value='';S.p=id;go(at('selam'),'selam');scrollTo(0,0)};
+$('np').onkeydown=e=>{if(e.key==='Enter')$('addp').click()};
+$('delp').onclick=()=>{const id=S.p,gone=S.own.filter(o=>o.p===id).map(o=>o.id+'/');S.own=S.own.filter(o=>o.p!==id);S.ppl=S.ppl.filter(x=>x.id!==id);for(const q in S.edits)if(q.startsWith(id+'.')||gone.some(g=>q.startsWith(g)))delete S.edits[q];S.p='?';draw(1);scrollTo(0,0)};
 const start=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&Array.isArray(o.log))S={...S,...o};draw(1)};
 start();
 }
