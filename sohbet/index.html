@@ -260,9 +260,9 @@ K('eminonu','Eminönü',
 ['Orada balık ekmek | yeriz.','Mısır Çarşısı | çok güzel kokuyor.','Vapura binmek | bence çok keyifli.','Kalabalıkta | yanından ayrılmam.'],
 ['Eminönü’nden | ne alalım?','Oraya | nasıl gideriz?','Eskiden Eminönü | nasıldı?','Orada en çok nereyi | seversin?','Güvercinlere | yem atalım mı?']),
 K('dede','Dede',
-['Anneanne, | dedem bugün nasıl?','Anneanne, | dedem nerede?','Dedemle birlikte | … yapmak istiyorum.','Geçen gün dedemle | … yaptık.'],
-['Dedemle sohbet etmeyi | seviyorum.','Dedeme | selam söyle.','Dedem bana | … anlatmıştı.','Birazdan | dedemin yanına gideceğim.'],
-['Dedem bugün | ne yaptı?','Dedemle | nasıl tanıştınız?','Dedem gençken | nasıl biriydi?','Dedem en çok | hangi yemeği sever?','Dedemi de | çağıralım mı?'])]}
+['Anneanne, | dedemi özledim.','Anneanne, | bugün aklıma dedem geldi.','Dedem deyince aklıma | … geliyor.','Dedemle | … yapmayı çok severdim.'],
+['Ben de | onu çok seviyordum.','Onu | hep hatırlayacağım.','Dedemi anmak | bana iyi geliyor.','İstersen | biraz yanında oturayım.','Bunu bana anlattığın için | teşekkür ederim.'],
+['Bana dedemi | biraz anlatır mısın?','Dedem | neleri severdi?','Dedemin fotoğraflarına | birlikte bakalım mı?','Sana | sarılabilir miyim?'])]}
 ];
 // Kişiye göre selamlaşma, vedalaşma ve sonradan eklenen konular; "sen" ya da "siz" ile.
 const frame=p=>{const z=p.siz,h=z?(/hoca/i.test(p.n)?'Hocam':p.n):p.n;return[
@@ -307,7 +307,7 @@ Akşam olunca / vapurla eve döndük. //`},
 Tencerede çorba, / fırında börek var. //
 “Sofrayı kurar mısın?” / diye soruyor. //
 Tabakları, / kaşıkları / ve bardakları diziyorum. //
-Dedem / ekmekleri kesiyor. //
+Kardeşim / ekmekleri kesiyor. //
 Herkes / sofraya oturuyor. //
 “Ellerine sağlık anneanne, / çok güzel olmuş!” //`},
 {id:'mac',n:'Maç günü',s:`Bugün / büyük maç var. //
@@ -445,8 +445,9 @@ function draw(ed){
 const say=own=>{const free=own||S.lv===2;S.log.push({t:S.t,n:label(top_()),m:own?'':S.m,own:free,x:free?'':clean(lines()[S.i])});if(free&&!own)S.log.at(-1).m=S.m;if(!own)next();draw(1)};
 // Söylenen sözden sonra aynı konuda sıradaki farklı söz türüne geçer.
 const next=()=>{const o=['selam','veda','gecis','basla','anlat','sor','surdur','bilgi','duygu'].filter(x=>movesOf(top_())[x]),c=o.filter(x=>!['selam','veda','gecis','basla'].includes(x));if(!c.length)return pick();S.m=S.m==='gecis'&&/soracağım/.test(S.log.at(-1).x)?'sor':c[(c.indexOf(S.m)+1)%c.length];pick()};
+// Dede konusu kendiliğinden önerilmez, yalnızca seçilince açılır.
 // Bu sohbette konuşulmamış bir konu önerir; hepsi bittiyse vedalaşmaya geçer.
-const idea=()=>{const u=new Set(S.log.map(x=>x.t)),a=all().filter(x=>!edge(x.id)&&x.id!==S.t&&!u.has(x.id));if(!a.length)return go(at('veda'),'veda');go(a[Math.floor(Math.random()*a.length)].id,'gecis');const g=lines();S.i=Math.floor(Math.random()*g.length);draw();document.querySelector('#topics [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'})};
+const idea=()=>{const u=new Set(S.log.map(x=>x.t)),a=all().filter(x=>!edge(x.id)&&kind(x.id)!=='dede'&&x.id!==S.t&&!u.has(x.id));if(!a.length)return go(at('veda'),'veda');go(a[Math.floor(Math.random()*a.length)].id,'gecis');const g=lines();S.i=Math.floor(Math.random()*g.length);draw();document.querySelector('#topics [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'})};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('w'in d){S.p=d.w;S.x='';d.w?draw(1):go('selam','selam')}
  else if(d.who){S.p=d.who;go(at('selam'),'selam');scrollTo(0,0)}
