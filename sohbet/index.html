@@ -57,14 +57,24 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #rec{border:2px solid var(--mark)}#rec::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.5em;border-radius:50%;background:var(--mark)}
 #rec.live{background:var(--mark);color:var(--on)}#rec.live::before{background:var(--on);border-radius:2px}#rec,#play{font-variant-numeric:tabular-nums}
 #body .on{background:var(--act);color:var(--on)}#body b{color:var(--mark);font-weight:800;margin-inline:.12em}
+/* Ses radarı: --g sesin parlaklığıdır (0-1), zemin ve kart onunla aydınlanır. */
+:root.radar{--dim:light-dark(#d9a57e,#1c1027);--lit:light-dark(#fff3dc,#5b3f7c);--bg:color-mix(in oklab,var(--dim),var(--lit) calc(var(--g,.5)*100%))}
+.radar #read{box-shadow:0 0 calc(var(--g,.5)*64px) light-dark(#ff9f2e,#ffc08a)}
+#rad{display:grid;grid-template-columns:minmax(0,190px) minmax(126px,1fr) 46px;gap:10px;align-items:center;background:#22142f;color:#fbeee2;border-radius:22px;padding:10px 12px;margin-bottom:8px}
+#rad svg{display:block;width:100%}#rad p{margin:0}#rmsg{font-size:clamp(18px,4.6vw,24px);font-weight:800;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+#rtg{display:flex;align-items:center;gap:8px;font-weight:600}#rtg b{flex:none;display:grid;place-items:center;width:36px;height:36px;border:4px solid #5ee0a0;border-radius:50%;font-size:15px;line-height:1}
+#rdoff{align-self:start;padding:0;background:#432d57;font-size:24px;line-height:1}
+#lamps path{stroke:#4a3560;stroke-width:7;stroke-linecap:round}#lamps .l{stroke:#ffc08a}#lamps .l.h{stroke:#5ee0a0}#rad.cok #lamps{opacity:.45}#rad.cok #ndl{stroke:#ff9d7a}#rad.iyi #rmsg{color:#5ee0a0}
+#rdset input{padding:0;border:0;background:none;accent-color:var(--act);min-height:44px}
 </style>
 <div id="mode" role="group" aria-label="Bölüm"><button data-w="" id="w0">Konular</button><button data-w="?" id="w1">Kişiler</button><button data-w="r" id="w2">Okuma metinlerim</button></div>
 <header><h1 id="ttl">Ne hakkında konuşalım?</h1><button id="fresh">Yeni sohbet</button></header>
 <div id="people" role="group" aria-label="Kişi"></div>
 <div id="texts" role="group" aria-label="Metinler"></div>
-<div id="reader"><button id="back">Bütün metinler</button>
+<div id="reader"><div class="row"><button id="back">Bütün metinler</button><button id="rdon">Ses radarını aç</button></div>
 <section id="read"><div id="body"></div><div id="key2" style="display:flex;gap:22px;font-weight:600;margin-top:18px"><span><b style="color:var(--mark);font-size:22px">/</b> kısa dur</span><span><b style="color:var(--mark);font-size:22px">//</b> uzun dur</span></div></section>
-<div style="position:sticky;bottom:0;background:var(--bg);padding-block:8px"><p id="note" role="status"></p>
+<div style="position:sticky;bottom:0;background:var(--bg);padding-block:8px"><div id="rad" hidden><svg viewBox="0 0 200 112" aria-hidden="true"><g id="lamps"></g><path id="tgt" fill="#5ee0a0" d="M93 2h14l-7 9z"/><path id="ndl" d="M100 54V40" stroke="#fbeee2" stroke-width="6" stroke-linecap="round"/><text id="spd" x="100" y="104" text-anchor="middle" font-size="40" font-weight="800" fill="#fbeee2">0</text></svg>
+<div><p id="rmsg"></p><p id="rtg">Hedef <b></b></p></div><button id="rdoff" aria-label="Radarı kapat">×</button></div><p id="note" role="status"></p>
 <div class="row" id="ses"><button id="play" class="go">Kendimi dinle</button><button id="rec">Sesimi kaydet</button></div>
 <div class="row"><button id="prev">Önceki parça</button><button id="nextp" class="go">Sonraki parça</button></div></div>
 <div class="row" style="margin-top:8px"><button id="done">Okudum</button><button id="nextt">Sonraki metin</button><button id="delrec">Ses kaydını sil</button></div>
@@ -104,6 +114,9 @@ label{display:block;font-weight:600;margin:16px 0 6px}textarea,input,select{widt
 <button id="reset">Bu listeyi ilk haline getir</button>
 <label for="nt">Yeni konu ekle</label><div class="add"><input id="nt" placeholder="Örneğin: Futbol" maxlength="24"><button id="addt" class="go">Ekle</button></div>
 <button id="delt" style="margin-top:12px">Bu konuyu sil</button></div>
+<div id="rdset"><label for="tg">Ses radarının hedefi: <span id="tgv"></span></label><input id="tg" type="range" min="20" max="75">
+<p>Hedefi sesinizle de ayarlayabilirsiniz. Cihazı okurken duracağı yere koyun, düğmeye basın ve duymak istediğiniz yükseklikte altı saniye okuyun. Ses hedefi çok aşınca ışıklar söner, böylece bağırmak işe yaramaz.</p>
+<button id="calb">Hedefi sesimle ayarla</button><p id="calm" role="status"></p></div>
 <div id="txset"><label for="tn">Metnin adı</label><input id="tn" maxlength="40"><label for="tx">Metin</label><textarea id="tx"></textarea>
 <p>Her satıra bir cümle yazın. Kısa durak için /, uzun durak için // koyun; işaretin iki yanında boşluk bırakın.</p>
 <button id="txreset">Bu metni ilk haline getir</button><button id="txdel">Bu metni sil</button></div>
@@ -388,13 +401,13 @@ Birlikte güldüler / ve yürümeye devam ettiler. //`}
 const L=['Cümlenin tamamı','Sadece başı','Sadece ipucu'],KEY='sohbet-replikleri-1';
 // p: '' Konular bölümü, '?' kişi seçme ekranı, 'r' okuma metinleri, diğerleri seçilen kişinin kimliği.
 // x: açık metin, txe: değiştirilen metinler, txo: eklenen metinler, rd: kaç kez okunduğu.
-let S={x:'',txe:{},txo:[],rd:{},p:'',ppl:[],t:'selam',m:'selam',i:0,lv:0,pm:true,log:[],edits:{},own:[]};
+let S={tg:50,x:'',txe:{},txo:[],rd:{},p:'',ppl:[],t:'selam',m:'selam',i:0,lv:0,pm:true,log:[],edits:{},own:[]};
 const folk=()=>P.concat(S.ppl.map(x=>({...x,own:1,t:[]}))),who=()=>folk().find(x=>x.id===S.p);
 const kind=id=>id.split('.').pop(),edge=id=>/^(selam|veda)$/.test(kind(id)),at=x=>who()?S.p+'.'+x:x;
 const tl=()=>R.map(x=>({...x,...S.txe[x.id]})).concat(S.txo),tcur=()=>tl().find(x=>x.id===S.x);
 let step=-1;
 // Metni cümlelere, cümleleri iki işaret arasındaki parçalara ayırıp çizer; step okunan parçayı boyar.
-function read(ed){const x=tcur();let i=0;$('texts').hidden=!!x;$('reader').hidden=$('txset').hidden=!x;$('txnew').hidden=!!x;
+function read(ed){const x=tcur();let i=0;$('texts').hidden=!!x;$('reader').hidden=$('txset').hidden=$('rdset').hidden=!x;$('txnew').hidden=!!x;
  if(!x){$('texts').innerHTML=tl().map(t=>`<button data-x="${esc(t.id)}">${esc(t.n)}<small>${S.rd[t.id]?S.rd[t.id]+' kez okundu':((t.s.match(/\s\/\/(?=\s|$)/g)||[]).length||1)+' cümle'}</small></button>`).join('');return}
  $('body').innerHTML=x.s.split('\n').filter(l=>l.trim()).map(l=>'<p>'+l.trim().split(/\s+(\/{1,2})(?=\s|$)/).map((c,j)=>j%2?(S.pm?`<b aria-hidden="true">${c}</b> `:' '):c.trim()?`<span data-c="${i}" class="${i++===step?'on':''}">${esc(c.trim())}</span>${S.pm?'&nbsp;':''}`:'').join('')+'</p>').join('');
  $('key2').hidden=!S.pm;$('prev').disabled=step<0;$('nextp').textContent=step<0?'Parça parça oku':step>=i-1?'Baştan başla':'Sonraki parça';
@@ -410,23 +423,69 @@ const load=id=>{clips[id]=null;db('readonly',s=>s.get(id)).then(v=>{if(v&&clips[
 const drop=id=>{if(pid===id)au.pause();if(clips[id])URL.revokeObjectURL(clips[id].u);clips[id]=undefined;return db('readwrite',s=>s.delete(id)).catch(()=>{})};
 const finish=()=>{if(live&&live.mr.state!=='inactive')live.mr.stop()};
 // Kayıt düğmelerini çizer; başka metne ya da bölüme geçilince süren kaydı bitirir, çalan sesi durdurur.
-function ses(){const id=S.p==='r'&&tcur()?S.x:'';if(live&&live.id!==id)finish();if(!au.paused&&pid!==id)au.pause();if(!id)return;
+function ses(){const id=S.p==='r'&&tcur()?S.x:'';if(live&&live.id!==id)finish();if(ra&&!id)radarOff();if(!au.paused&&pid!==id)au.pause();if(!id)return;
  if(!(id in clips))load(id);const c=clips[id],on=live&&live.id===id,pl=!au.paused;
  $('rec').className=on?'live':'';$('rec').textContent=on?'Kaydı bitir '+mmss((Date.now()-live.t0)/1000):c?'Yeniden kaydet':'Sesimi kaydet';$('rec').disabled=asking;
+ $('rad').hidden=!ra||!!ra.cal;$('rdon').hidden=!!ra;$('rdon').disabled=$('calb').disabled=asking||!!live||!!ra;
+ $('tg').value=S.tg;$('tgv').textContent=$('rtg').lastElementChild.textContent=S.tg;$('tgt').setAttribute('transform',turn(S.tg));
  $('play').hidden=!c||!!on;$('delrec').hidden=!c||!!on;if(c)$('play').textContent=pl?'Durdur '+mmss(au.currentTime)+' / '+mmss(c.d):'Kendimi dinle';
  if($('note').textContent!==note)$('note').textContent=note}
+// Mikrofon ortaktır: radar açıkken kayıt da aynı sesi kullanır, son kullanan bırakınca kapanır.
+let mic=null;
+const hold=async(w,audio)=>{if(!mic)mic={st:await navigator.mediaDevices.getUserMedia({audio}),n:new Set()};mic.n.add(w);return mic.st};
+const letgo=w=>{if(mic&&mic.n.delete(w)&&!mic.n.size){mic.st.getTracks().forEach(t=>t.stop());mic=null}};
+const micErr=e=>e.name==='NotFoundError'?'Mikrofon bulunamadı.':e.name==='NotAllowedError'?(self!==top?'Mikrofon açılamadı. Ses özellikleri erenbasci.tr adresinde çalışır.':'Mikrofona izin verilmedi. Tarayıcının site ayarlarından mikrofonu aç.'):'Bu cihazda mikrofon açılamadı.';
+// Ses radarı: ses düzeyi (-65..-15 dBFS) 0-100 sayısına çevrilir. Hedef S.tg; hedefi LOUD kadar aşan ses ödüllendirilmez.
+// v: anlık düzey, m: konuşurken ortalama düzey, nz: ortam gürültüsü, g: ekran parlaklığı. Ses saklanmaz.
+let ra=null;const LOUD=28,LN=24,turn=u=>`rotate(${u*1.8-90} 100 100)`,calText='Hedefi sesimle ayarla';
+const SAY={bekle:'Okumaya başla',az:'Biraz daha ses ver',iyi:'Sesin ulaşıyor',cok:'Bu kadar yeter, zorlama',nefes:'Nefes al, devam et'};
+$('lamps').innerHTML=Array.from({length:LN},(_,i)=>`<path d="M100 32V18" transform="${turn((i+.5)*100/LN)}"/>`).join('');
+const radarOff=()=>{if(!ra)return;const r=ra;ra=null;cancelAnimationFrame(r.f);r.ac.close().catch(()=>{});letgo('rad');document.documentElement.classList.remove('radar');
+ if(r.cal)$('calb').textContent=calText;else if(r.talk>=5)note='Okurken sesin hedefte kaldı: %'+Math.round(r.good/r.talk*100);ses()};
+async function radarOn(cal){if(asking||ra||live)return;const id=S.x;let ac;asking=true;note='';$('calm').textContent='';au.pause();ses();
+ try{ac=new(self.AudioContext||self.webkitAudioContext)();
+  // Kendiliğinden ses yükseltme kapalı olmalı, yoksa kısık ses de yüksek görünür.
+  const st=await hold('rad',{autoGainControl:false,noiseSuppression:false,echoCancellation:false});
+  if(S.x!==id||document.hidden)throw 0;
+  ac.resume().catch(()=>{});
+  const src=ac.createMediaStreamSource(st),hp=ac.createBiquadFilter(),an=ac.createAnalyser();hp.type='highpass';hp.frequency.value=100;an.fftSize=2048;src.connect(hp).connect(an);
+  const t=performance.now();ra={ac,src,an,b:new Float32Array(2048),v:-1,m:0,nz:100,g:0,t,t0:t,last:t,talk:0,good:0,s:'bekle',cal:cal?{sum:0,n:0,t:0}:null};
+  st.getTracks()[0].addEventListener('ended',radarOff);
+  if(!cal)document.documentElement.classList.add('radar');ra.f=requestAnimationFrame(beat)}
+ catch(e){letgo('rad');ac?.close().catch(()=>{});if(e){note=micErr(e);if(cal)$('calm').textContent=note}}
+ asking=false;ses()}
+function beat(now){const r=ra;if(!r)return;r.f=requestAnimationFrame(beat);const dt=Math.min(.1,Math.max(0,(now-r.t)/1000));r.t=now;
+ r.an.getFloatTimeDomainData(r.b);let p=0;for(const x of r.b)p+=x*x;
+ if(p&&now-r.t0>300){const u=Math.max(0,Math.min(100,(10*Math.log10(p/r.b.length)+65)*2));
+  r.v=r.v<0?u:r.v+(u-r.v)*(1-Math.exp(-dt/(u>r.v?.08:.4)));r.nz=Math.min(r.v,r.nz+dt)}
+ const v=Math.max(0,r.v),talk=v>Math.max(r.nz+10,12),quiet=now-r.last;
+ if(talk){r.m=quiet>600?v:r.m+(v-r.m)*(1-Math.exp(-dt/.7));r.last=now;r.talk+=dt}
+ if(r.cal)return tune(r,now,talk,v);
+ if(talk)r.s=r.m>S.tg+LOUD?'cok':r.m>=S.tg-(r.s==='iyi'?4:0)?'iyi':'az';else if(quiet>1500)r.s=r.talk>1?'nefes':'bekle';
+ if(talk&&r.s==='iyi')r.good+=dt;
+ if(quiet>12e4){radarOff();note='Ses gelmediği için radar kapandı.';return ses()}
+ // Zemin nefes aralarında hemen kararmasın diye yavaş söner.
+ const want=r.s==='cok'?.3:Math.max(0,Math.min(1,(v-15)/(S.tg-15)));r.g+=(want-r.g)*(1-Math.exp(-dt/(want>r.g?.4:1.5)));
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.style.setProperty('--g',r.g.toFixed(3));
+ [...$('lamps').children].forEach((l,i)=>{const u=(i+.5)*100/LN;l.setAttribute('class',u<=v&&u<=S.tg+LOUD?u>=S.tg?'l h':'l':'')});
+ $('ndl').setAttribute('transform',turn(v));if(now-(r.nt||0)>200){r.nt=now;$('spd').textContent=Math.round(v)}
+ if($('rad').className!==r.s||!$('rmsg').textContent){$('rad').className=r.s;$('rmsg').textContent=SAY[r.s]}}
+// Öğretmen hedef sesle okur; konuştuğu anların ortalamasının biraz altı hedef olur.
+function tune(r,now,talk,v){const c=r.cal;if(talk){c.t=c.t||now;c.sum+=v;c.n++}
+ const left=c.t?6-(now-c.t)/1000:6;$('calb').textContent=c.t?'Okumaya devam edin: '+Math.max(1,Math.ceil(left)):'Şimdi okuyun';
+ if(left>0&&(c.t||now-r.t0<12e3))return;const ok=c.n&&r.talk>2;if(ok)S.tg=Math.max(20,Math.min(75,Math.round(c.sum/c.n-4)));
+ radarOff();save();$('calm').textContent=ok?'Hedef '+S.tg+' oldu.':'Yeterince ses duyulmadı. Biraz daha yakından deneyin.'}
 async function record(){if(asking||live)return;const id=S.x;let st;asking=true;note='';au.pause();ses();
- try{st=await navigator.mediaDevices.getUserMedia({audio:true});
+ try{st=await hold('rec',true);
   if(S.x!==id||document.hidden)throw 0;
   const mr=new MediaRecorder(st),parts=[],me={id,mr,t0:Date.now()};
   mr.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-  mr.onstop=async()=>{const d=(Date.now()-me.t0)/1000;clearInterval(me.tick);st.getTracks().forEach(t=>t.stop());live=null;
+  mr.onstop=async()=>{const d=(Date.now()-me.t0)/1000;clearInterval(me.tick);letgo('rec');live=null;
    if(d<1||!parts.length){note='Kayıt çok kısa oldu. Yeniden dene.';return ses()}
    const b=new Blob(parts,{type:mr.mimeType}),old=clips[id];if(old)URL.revokeObjectURL(old.u);clips[id]=clip({b,t:b.type,d});ses();
    try{const v={b:await b.arrayBuffer(),t:b.type,d};await db('readwrite',s=>s.put(v,id))}catch(e){note='Kayıt saklanamadı. Sayfa kapanınca silinir.';ses()}};
   mr.start();live=me;me.tick=setInterval(()=>{if(Date.now()-me.t0>3e5)finish();else ses()},250)}
- catch(e){st?.getTracks().forEach(t=>t.stop());
-  if(e)note=e.name==='NotFoundError'?'Mikrofon bulunamadı.':e.name==='NotAllowedError'?(self!==top?'Mikrofon açılamadı. Ses kaydı erenbasci.tr adresinde çalışır.':'Mikrofona izin verilmedi. Tarayıcının site ayarlarından mikrofonu aç.'):'Bu cihazda ses kaydı açılamadı.'}
+ catch(e){letgo('rec');if(e)note=micErr(e)}
  asking=false;ses()}
 const open_=id=>{note='';S.x=id;step=-1;draw(1);scrollTo(0,0)};
 const move=d=>{const n=$('body').querySelectorAll('span').length;step=d>0&&step>=n-1?0:Math.max(-1,step+d);draw();$('body').querySelector('.on')?.scrollIntoView({block:'center'})};
@@ -457,7 +516,7 @@ function draw(ed){
  $('ttl').textContent=rd?(tcur()||{n:'Okuma metinlerim'}).n:ask?'Kiminle konuşuyorsun?':pr?pr.n+' ile konuşuyorum':'Ne hakkında konuşalım?';
  $('people').hidden=!ask;$('talk').hidden=$('topset').hidden=ask||rd;$('delp').hidden=!(pr&&pr.own);
  $('people').innerHTML=folk().map(x=>`<button data-who="${esc(x.id)}">${esc(x.n)}${x.r?`<small>${esc(x.r)}</small>`:''}</button>`).join('');
- if(rd)read(ed);else $('texts').hidden=$('reader').hidden=$('txset').hidden=$('txnew').hidden=true;
+ if(rd)read(ed);else $('texts').hidden=$('reader').hidden=$('txset').hidden=$('rdset').hidden=$('txnew').hidden=true;
  const t=top_(),mv=movesOf(t);if(!mv[S.m])S.m=Object.keys(mv)[0];
  const a=lines();if(S.i>=a.length)S.i=0;
  const sx=$('topics').scrollLeft;$('topics').innerHTML=all().map(x=>`<button data-t="${esc(x.id)}" aria-pressed="${x.id===S.t}">${esc(x.n)}</button>`).join('');
@@ -506,11 +565,13 @@ $('idea').onclick=idea;
 $('undo').onclick=()=>{S.log.pop();draw()};
 let arm=0;$('fresh').onclick=e=>{const b=e.currentTarget;if(S.log.length&&!arm){arm=1;b.textContent='Kayıt silinsin mi?';setTimeout(()=>{arm=0;b.textContent='Yeni sohbet'},3500);return}arm=0;b.textContent='Yeni sohbet';S.log=[];go(at('selam'),'selam')};
 $('rec').onclick=()=>live?finish():record();
-$('play').onclick=()=>{if(!au.paused)return au.pause();const c=clips[S.x];if(!c)return;note='';pid=S.x;au.src=c.u;au.play().catch(()=>{note='Kayıt çalınamadı.';ses()})};
+$('rdon').onclick=()=>radarOn();$('rdoff').onclick=radarOff;$('calb').onclick=()=>radarOn(1);
+$('tg').oninput=e=>{S.tg=+e.target.value;ses();save()};
+$('play').onclick=()=>{if(!au.paused)return au.pause();const c=clips[S.x];if(!c)return;radarOff();note='';pid=S.x;au.src=c.u;au.play().catch(()=>{note='Kayıt çalınamadı.';ses()})};
 au.onplay=au.onpause=au.onended=au.ontimeupdate=ses;
 $('delrec').onclick=e=>{const b=e.currentTarget,off=()=>{clearTimeout(armd);armd=0;b.textContent='Ses kaydını sil'};if(!armd){b.textContent='Silinsin mi?';armd=setTimeout(off,3500);return}off();drop(S.x);ses()};
 // Ekran kapanınca ya da başka uygulamaya geçilince mikrofon açık kalmaz, o ana kadarki kayıt saklanır.
-document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){finish();radarOff()}});
 $('copy').onclick=async e=>{const b=e.currentTarget,s=new Date().toLocaleDateString('tr-TR')+' sohbet özeti\n'+sum()+'\n'+S.log.map(x=>`- ${x.n}: ${x.x||'kendi cümlesi'}${x.m?' ('+M[x.m][0].toLocaleLowerCase('tr')+')':''}`).join('\n');try{await navigator.clipboard.writeText(s);b.textContent='Kopyalandı'}catch(_){b.textContent='Kopyalanamadı'}setTimeout(()=>b.textContent='Özeti kopyala',2000)};
 $('edit').oninput=e=>{S.edits[k()]=e.target.value.split('\n');draw()};
 $('reset').onclick=()=>{delete S.edits[k()];S.i=0;draw(1)};
